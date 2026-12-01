@@ -1,0 +1,52 @@
+{
+  "mfm_graine_501": {
+    "provenance": "pilote",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "tmfm_graine_501": {
+    "provenance": "pilote",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "mfm_graine_502": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "mfm_graine_503": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "mfm_graine_504": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "mfm_graine_505": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "tmfm_graine_502": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "tmfm_graine_503": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "tmfm_graine_504": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  },
+  "tmfm_graine_505": {
+    "provenance": "rejeu",
+    "ecart_rmse_fc": 0.0,
+    "ecart_erreur_10_cibles": 0.0
+  }
+}

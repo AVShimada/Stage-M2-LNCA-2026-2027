@@ -1,0 +1,29 @@
+{
+  "501": {
+    "ecart_max_lissage_volumique": 2.7631197330180157e-08,
+    "provenance": "volumes_archives",
+    "ecart_max_metriques_hrf": 0.0,
+    "ecart_max_metriques_projection": 0.0,
+    "ecart_max_metriques_lissage": 0.0
+  },
+  "502": {
+    "ecart_max_metriques_bw": 0.0,
+    "provenance": "matrice_de_lissage",
+    "ecart_max_metriques_hrf": 0.0
+  },
+  "503": {
+    "ecart_max_metriques_bw": 0.0,
+    "provenance": "matrice_de_lissage",
+    "ecart_max_metriques_hrf": 0.0
+  },
+  "504": {
+    "ecart_max_metriques_bw": 0.0,
+    "provenance": "matrice_de_lissage",
+    "ecart_max_metriques_hrf": 0.0
+  },
+  "505": {
+    "ecart_max_metriques_bw": 0.0,
+    "provenance": "matrice_de_lissage",
+    "ecart_max_metriques_hrf": 0.0
+  }
+}

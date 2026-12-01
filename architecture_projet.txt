@@ -10,6 +10,10 @@
 │   └── README.md
 ├── atlas
 │   ├── coordonnees_M1.csv
+│   ├── irmf_virtuelle
+│   │   ├── LICENSE_CBIG.md
+│   │   ├── README.md
+│   │   └── Schaefer2018_100Parcels_7Networks_order.txt
 │   └── labels_M1.txt
 ├── cahier_labo.md
 ├── config
@@ -22,6 +26,7 @@
 │   └── suivi.json
 ├── env
 │   ├── requirements-1000brains.txt
+│   ├── requirements-irmf-virtuelle.txt
 │   └── version.txt
 ├── memoire
 │   └── README.md
@@ -194,6 +199,9 @@
 │   │   │   ├── amplitudes_G
 │   │   │   │   ├── 20261126T091953613714Z_sub-0001_ses-1_V4
 │   │   │   │   └── README.md
+│   │   │   ├── G_interhemispherique
+│   │   │   │   ├── 20261201T153314660359Z_sub-0001_ses-1_V4
+│   │   │   │   └── README.md
 │   │   │   └── pilote_G
 │   │   │       ├── 20261126T085314191996Z_sub-0001_ses-1_V4
 │   │   │       └── README.md
@@ -204,9 +212,30 @@
 │   │       │   ├── logs
 │   │       │   ├── manifest.json
 │   │       │   └── README.md
+│   │       ├── balayage_interhemispherique
+│   │       │   ├── 20261201T135825446581Z_sub-0001_ses-1_V4
+│   │       │   └── README.md
+│   │       ├── fc_par_reseau
+│   │       │   ├── 20261127T084554843167Z
+│   │       │   └── README.md
 │   │       ├── README.md
-│   │       └── signal_global
-│   │           ├── 20261125T144754688818Z_sub-0001_ses-1_V4
+│   │       ├── sc_fc_hemispheres
+│   │       │   ├── 20261127T085642075394Z
+│   │       │   └── README.md
+│   │       ├── sensibilite_sc_inter
+│   │       │   ├── 20261127T103112347725Z
+│   │       │   └── README.md
+│   │       ├── signal_global
+│   │       │   ├── 20261125T144754688818Z_sub-0001_ses-1_V4
+│   │       │   └── README.md
+│   │       ├── signal_global_hemispheres
+│   │       │   ├── 20261127T091317114687Z
+│   │       │   └── README.md
+│   │       ├── validation_cinq_sujets
+│   │       │   ├── 20261126T105236589681Z
+│   │       │   └── README.md
+│   │       └── validation_interhemispherique
+│   │           ├── 20261201T140829069841Z
 │   │           └── README.md
 │   ├── 04_exports
 │   │   └── 20261124T160858261377Z
@@ -215,6 +244,37 @@
 │   │       ├── relance.log
 │   │       ├── reprise.lock
 │   │       └── reprise.log
+│   ├── 06_irmf_virtuelle
+│   │   ├── 01_pilote
+│   │   │   ├── 20261130T153345129718Z_sub-0001_ses-1_V4
+│   │   │   │   ├── data
+│   │   │   │   ├── figures
+│   │   │   │   ├── logs
+│   │   │   │   ├── manifest.json
+│   │   │   │   └── README.md
+│   │   │   ├── 20261201T095848627423Z_sub-0001_ses-1_V4
+│   │   │   │   ├── data
+│   │   │   │   ├── figures
+│   │   │   │   ├── logs
+│   │   │   │   ├── manifest.json
+│   │   │   │   └── README.md
+│   │   │   └── README.md
+│   │   ├── 02_confirmation_hrf
+│   │   │   ├── 20261130T155650281340Z_sub-0001_ses-1_V4
+│   │   │   │   ├── data
+│   │   │   │   ├── figures
+│   │   │   │   ├── logs
+│   │   │   │   ├── manifest.json
+│   │   │   │   └── README.md
+│   │   │   └── README.md
+│   │   └── 03_confirmation_lissage
+│   │       ├── 20261201T134852631721Z_sub-0001_ses-1_V4
+│   │       │   ├── data
+│   │       │   ├── figures
+│   │       │   ├── logs
+│   │       │   ├── manifest.json
+│   │       │   └── README.md
+│   │       └── README.md
 │   └── README.md
 ├── README.md
 ├── script
@@ -228,12 +288,17 @@
 │   │   ├── controle_jumeau.py
 │   │   ├── essai_tmfm.pyz
 │   │   ├── explorer_mfm.py
+│   │   ├── fc_par_reseau.py
 │   │   ├── filtrer_second_scan.py
 │   │   ├── manquants.py
 │   │   ├── relancer_descriptifs.py
 │   │   ├── reprendre_rich_club.sh
 │   │   ├── retracer_modules_mc.py
-│   │   └── signal_global.py
+│   │   ├── sc_hemispheres_reseaux.py
+│   │   ├── sensibilite_sc_inter.py
+│   │   ├── signal_global.py
+│   │   ├── signal_global_hemispheres.py
+│   │   └── valider_cinq_sujets.py
 │   ├── cognition.py
 │   ├── cohorte.py
 │   ├── commun.py
@@ -242,6 +307,16 @@
 │   ├── dynamique.py
 │   ├── extraire_second_scan.py
 │   ├── graphes.py
+│   ├── irmf_virtuelle
+│   │   ├── ajuster_g_interhemispherique.py
+│   │   ├── balayer_interhemispherique.py
+│   │   ├── confirmer_hrf.py
+│   │   ├── confirmer_lissage.py
+│   │   ├── observation.py
+│   │   ├── pilote.py
+│   │   ├── README.md
+│   │   ├── valider_interhemispherique.py
+│   │   └── volume.py
 │   ├── jumeau.py
 │   ├── lancer_1000brains.sh
 │   ├── metadonnees.py

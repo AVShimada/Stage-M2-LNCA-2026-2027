@@ -1,0 +1,71 @@
+{
+  "reference_empirique": {
+    "contraste_vis": 0.019634234135259332,
+    "contraste_sommot": 0.02522088534817485,
+    "fc_mediane_r": 0.38797494710505187
+  },
+  "facteurs": {
+    "1.0": {
+      "G_temoin": 0.75,
+      "G_ajuste": 0.7,
+      "choix_en_bord_de_grille": false,
+      "validation_temoin": {
+        "n_ok": 5,
+        "n_graines": 5,
+        "complet": true,
+        "erreur_10_cibles": 0.19589886687070335,
+        "erreur_chi": 0.1553447434866204,
+        "erreur_nu": 0.11747625163278161,
+        "rmse_fc": 0.2852267659875167,
+        "r_liens_fc": 0.24934351116134013,
+        "erreur_contraste_vis": 0.32752266921398,
+        "erreur_contraste_sommot": 0.2682839750536298,
+        "fc_mediane_r": 0.1833389071078586
+      },
+      "validation_G_ajuste": {
+        "n_ok": 5,
+        "n_graines": 5,
+        "complet": true,
+        "erreur_10_cibles": 0.19295563172069213,
+        "erreur_chi": 0.1488045831687041,
+        "erreur_nu": 0.12098984185789585,
+        "rmse_fc": 0.2883383812732019,
+        "r_liens_fc": 0.2495370794982398,
+        "erreur_contraste_vis": 0.3202586428851582,
+        "erreur_contraste_sommot": 0.26365732432003763,
+        "fc_mediane_r": 0.17777389311705216
+      }
+    },
+    "2.0": {
+      "G_temoin": 0.75,
+      "G_ajuste": 0.7,
+      "choix_en_bord_de_grille": false,
+      "validation_temoin": {
+        "n_ok": 5,
+        "n_graines": 5,
+        "complet": true,
+        "erreur_10_cibles": 0.19873495669253485,
+        "erreur_chi": 0.16166539399828717,
+        "erreur_nu": 0.11373014937945378,
+        "rmse_fc": 0.27678119111946153,
+        "r_liens_fc": 0.2548534682850796,
+        "erreur_contraste_vis": 0.300265944898505,
+        "erreur_contraste_sommot": 0.23744310502531066,
+        "fc_mediane_r": 0.19730679353966374
+      },
+      "validation_G_ajuste": {
+        "n_ok": 5,
+        "n_graines": 5,
+        "complet": true,
+        "erreur_10_cibles": 0.19285265463354825,
+        "erreur_chi": 0.15295693708016514,
+        "erreur_nu": 0.11559126080039606,
+        "rmse_fc": 0.28019965522297235,
+        "r_liens_fc": 0.2547083692038803,
+        "erreur_contraste_vis": 0.2934702626944913,
+        "erreur_contraste_sommot": 0.23298182655636107,
+        "fc_mediane_r": 0.1907121951520752
+      }
+    }
+  }
+}

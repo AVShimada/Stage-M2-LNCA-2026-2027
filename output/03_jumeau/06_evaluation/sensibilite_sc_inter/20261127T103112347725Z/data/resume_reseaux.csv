@@ -1,0 +1,7 @@
+facteur,reseau,n_evaluables_avant,n_ameliores_avant,delta_erreur_moyen_avant,n_evaluables_apres,n_ameliores_apres,delta_erreur_moyen_apres
+1.0,Vis,5,0,0.0,5,0,0.0
+1.0,SomMot,5,0,0.0,5,0,0.0
+1.5,Vis,5,5,-0.017808425698179198,5,5,-0.01685105532436041
+1.5,SomMot,5,5,-0.012077672510927024,5,5,-0.014128972616151637
+2.0,Vis,5,5,-0.03386091437964249,5,5,-0.032708799885831176
+2.0,SomMot,5,5,-0.022422084019979183,5,5,-0.02678084932784397

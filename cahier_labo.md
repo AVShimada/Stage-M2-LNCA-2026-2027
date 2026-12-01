@@ -36,6 +36,28 @@
 
 ## Thursday 26 November 2026
 
-- Tested time-varying global coupling on the same pilot. The initial modulation produced near-perfect regional correlations. Repeated the sweep at tau = 10 s across ten amplitudes from 0 to 0.05, including the fixed MFM.
-- Selected A = 0.00003 on the fitting seeds. Across five new validation seeds, mean dynamic-target error fell from 0.224 to 0.191 and static FC RMSE from 0.382 to 0.283. Both improved on every seed.
-- Retained A = 0.00003 as the pilot reference. Median simulated FC remained below the empirical value (0.188 vs 0.388), and the spatial correlation between simulated and empirical FC profiles did not improve.
+- Tested time-varying global coupling on the pilot (sub-0001, visit 1, V4). The initial modulation produced near-perfect regional correlations. Tested ten amplitudes from 0 to 0.05 at τ = 10 s, with A = 0 as the fixed MFM reference.
+- Selected A = 0.00003 on the fitting seeds. Across five new validation seeds, mean error on the ten dynamic targets fell from 0.224 to 0.191 and static FC RMSE from 0.382 to 0.283. Both improved on all five seeds. Median simulated FC remained below the empirical value (0.188 vs 0.388).
+- Applied the same parameters to five additional participants at visit 1, using each participant’s SC, full scan duration and five paired seeds. Mean static FC RMSE fell from 0.417 to 0.319 (−23.6%), improving in all 25 pairs. Mean dynamic-target error fell from 0.283 to 0.271 (−4.3%), improving in 15 of 25 pairs and in the five-seed average for every participant.
+- Retained A = 0.00003 as the reference for further testing. The tMFM brought overall FC levels closer to the empirical values, although mean edge-wise FC correlation fell from 0.269 to 0.247. For 10-volume FCD, 3.30–3.38% of simulated off-diagonal values exceeded 0.5, within the empirical range across participants (2.88–4.35%).
+
+## Friday 27 November 2026
+
+- Compared empirical, fixed-MFM and tMFM static FC across 7 within-network and 21 between-network blocks in the five validation participants. The tMFM reduced mean RMSE in all 28 blocks, with improvement in 138 of 140 subject–block comparisons. Mean edge-wise profile correlation decreased in 19 of 28 blocks.
+- Within-network FC remained more strongly underestimated than between-network FC (mean bias −0.302 vs −0.197 in Pearson r). The largest residual deficits after correcting for each subject’s global bias were in the limbic–limbic, somatomotor–somatomotor and visual–somatomotor blocks.
+- An exploratory hemisphere comparison showed a marked deficit in simulated cross-hemisphere visual and somatomotor FC. The next check is to compare the corresponding raw and normalized SC weights, using the M1 parcel order pending confirmation.
+
+- Compared raw SIFT2 and model-input SC across the same visual and somatomotor links. In both networks, mean interhemispheric weights were lower than within-hemisphere weights for all five participants.
+- Tested global signal regression and a first SC reweighting. Regression increased the visual and somatomotor contrast errors in all five participants. Doubling cross-hemisphere weights before column-max normalization reduced both errors in all five.
+
+## Monday 30 November 2026
+
+- Built the virtual fMRI pilot. Convolved the simulated firing rates with a causal hemodynamic response function (HRF), projected the regional BOLD onto the Schaefer 100 atlas in 2 mm MNI space, and verified that parcel averaging recovered the original regional series.
+- Compared HRF and Butterworth observation on the same trajectories across five seeds for both models. For the tMFM, HRF reduced static FC RMSE from 0.283 to 0.252 and brought lag-one autocorrelation closer to the empirical value. Error on the ten dynamic targets rose from 0.191 to 0.456, so Butterworth remained the reference for fitting.
+
+## Tuesday 1 December 2026
+
+- Tested 4 mm spatial smoothing and independent voxel noise as separate conditions. Noise set to 5% of the median regional temporal standard deviation had little effect on the pilot seed after parcel averaging. Across five seeds, smoothing reduced tMFM FC RMSE from 0.252 to 0.241 and increased the visual and somatomotor contrast errors by strengthening within-hemisphere FC more than cross-hemisphere FC.
+- Increased interhemispheric SC weights in the pilot while keeping the total incoming weight of each region constant. The ×2 setting gave the lowest mean dynamic-target error on the grid, and ×3 gave the lowest static FC RMSE.
+- Compared ×1, ×2 and ×3 across the five visit 1 participants. Both reweightings reduced static FC RMSE and brought both contrasts closer to the empirical values in all five participants. Mean dynamic-target error was 0.2713, 0.2720 and 0.2751, respectively. It improved in two participants at each reweighting.
+- Refit global coupling G on the pilot for ×1 and ×2. Both selected G = 0.70. On five separate validation seeds, lowering G from 0.75 improved the total dynamic error in four seeds for each weighting, driven by lower recurrence error. At G = 0.70, ×2 reduced FC RMSE from 0.2883 to 0.2802 relative to ×1, with nearly identical dynamic error (0.1930 vs 0.1929).
