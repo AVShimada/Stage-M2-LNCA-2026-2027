@@ -1,0 +1,21 @@
+{
+  "G_temoin": 0.75,
+  "G_ajuste": 0.7,
+  "sujets_complets": [
+    "sub-0489",
+    "sub-0392",
+    "sub-0477",
+    "sub-0333",
+    "sub-0238"
+  ],
+  "sujets_prevus": [
+    "sub-0489",
+    "sub-0392",
+    "sub-0477",
+    "sub-0333",
+    "sub-0238"
+  ],
+  "n_temoins_archives": 50,
+  "n_rejeux_exploitables": 50,
+  "n_rejeux_prevus": 50
+}

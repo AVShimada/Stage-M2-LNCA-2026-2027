@@ -1,0 +1,367 @@
+{
+  "status": "complete",
+  "started": "2026-12-02T10:35:17.173063+00:00",
+  "configuration": {
+    "sujets": [
+      "sub-0510",
+      "sub-0759",
+      "sub-0750",
+      "sub-0983",
+      "sub-0264",
+      "sub-0018",
+      "sub-0620",
+      "sub-0159",
+      "sub-0929",
+      "sub-0852"
+    ],
+    "conditions": [
+      [
+        1.0,
+        0.75
+      ],
+      [
+        2.0,
+        0.7
+      ]
+    ],
+    "graines": [
+      721,
+      722,
+      723,
+      724,
+      725
+    ],
+    "parametres_temoins": {
+      "G": 0.75,
+      "w": 1,
+      "sigma": 0.03,
+      "theta": 0.1,
+      "sigma_ou": 1.3416407864998738e-05
+    },
+    "observation": "butterworth",
+    "ordre_regions": "Pilote technique : ordre commun repris du M1, à confirmer pour le BOLD et la SC.",
+    "agregation": "paires par graine, puis poids égal aux sujets complets sur les deux conditions"
+  },
+  "command": [
+    "script/irmf_virtuelle/valider_lot_v4.py",
+    "valider",
+    "--inventaire-run",
+    "20261202T103429Z"
+  ],
+  "code_sha256": {
+    "cognition.py": "3989c8e3d2e81afed4122a91429849704eb75c55156b825f351220ce484ce33d",
+    "cohorte.py": "b63359d77144b694f3bca464b2fa0c38be29b6443810662f9cca2ec8b62b9b48",
+    "commun.py": "2913d7465e2914afcdc0a137e1051f3a15dd6973dde64234c7c6d2a4fd1e4f11",
+    "decrire_second_scan.py": "b3202269b01b23dca19973cce2f05df4f514d020bb0718c4bbd54b229146c1df",
+    "dynamique.py": "04425ddc1a56cede742cd4a1ab1d02dec1a8001e14881b06c400a430eeda57b2",
+    "extraire_second_scan.py": "844b8b373c9929a30112f0502632510b54a0422ed20737ef00b25ef4206c9c18",
+    "graphes.py": "eed7fe19dc17be08e3196bc75672efc35c73ddff144e3d366833e30e06facde0",
+    "jumeau.py": "e1f056f45f404f22404bbd406098a92cecaba769dad57bed0966371530596ce0",
+    "metadonnees.py": "f1f59fa6977ff8e7e91682339624f0dad7fcc76aa3c5d9f315683ea7867c0014",
+    "pipeline.py": "41751fff38fdaf950fb48fce0d2f131a25a8fbe46298ade01028aa40ec15fd92",
+    "relancer_workflow.py": "cfd15a1778c2b21a9b110a6449a09276bfe747134a886bf0fdb6baf48b0e385a",
+    "rendu_pilote.py": "730a8c0f083d650cbfbde1a334131ef35a91cad2432c4a37a8af3f1d665d6204",
+    "retracer_fcd.py": "3beb858e85e6a9706b3ed979a22d08a463b83920485a9d4fde075c0ee6c1c519"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "numba": "0.68.1",
+    "bctpy": "0.6.1",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2"
+  },
+  "inputs": {
+    "transfert": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/output/03_jumeau/06_evaluation/validation_G_interhemispherique/20261202T102112705278Z/manifest.json",
+      "sha256": "fa6c9e0cdc95da881a80ed0bbe1f585baac9a91e8cae2f4cbf36a630191d8b87"
+    },
+    "resume_transfert": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/output/03_jumeau/06_evaluation/validation_G_interhemispherique/20261202T102112705278Z/data/resume.json",
+      "sha256": "c72a125b64656bfd6006b9b4a10bc541b03303267325848460e3aa648946bf55"
+    },
+    "solveur": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/audits/balayer_amplitude.pyz",
+      "sha256": "105d2357fcca3c51808a9b9e9945177e73191788003a2a36e4c25c0475e2d3d8"
+    },
+    "manifeste_modele": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/output/03_jumeau/05_ajuster_tmfm/amplitudes_G/20261126T091953613714Z_sub-0001_ses-1_V4/manifest.json",
+      "sha256": "c07ea663a01f03942e23726b7ffd196bd2236509a71988272fd942664788d1be"
+    },
+    "ponderation": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/irmf_virtuelle/balayer_interhemispherique.py",
+      "sha256": "9c3d99a65e889ba168f8c56e8d3fcf82be92c0169db2867768719bfa0925c245"
+    },
+    "mesures": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/irmf_virtuelle/pilote.py",
+      "sha256": "60436a6a674c3f963204688f7c2e4c7eee4e7d1fa140716bce4a39fee851c198"
+    },
+    "decomposition": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/irmf_virtuelle/ajuster_g_interhemispherique.py",
+      "sha256": "594798bb04adc565c18267877643578e66dd9ba3ef060761a31cabf3fc878fc8"
+    },
+    "erreurs": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/irmf_virtuelle/valider_interhemispherique.py",
+      "sha256": "bf9a916479370e39f2c8f669547d274d232213dbb3e8d98507e24434112287c4"
+    },
+    "code_programme": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/irmf_virtuelle/valider_g_interhemispherique.py",
+      "sha256": "5ef5bcfe6ec11f8b692a4ec7bc5acc8b956a0c3e505d56b6aa47a1bedabd74ee"
+    },
+    "programme": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/script/irmf_virtuelle/valider_lot_v4.py",
+      "sha256": "138c4400dd78c0af2b6b46f4dcfb95191bc9736d78c5a76efc67dfae934c63b2"
+    },
+    "inventaire": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/output/05_imagerie_cohorte/00_inventaire_v4/20261202T103429Z/manifest.json",
+      "sha256": "df292d11b2a3929629fec1cdc7cc7b191a63dcc03c76d651b9606afb4a6eada3"
+    },
+    "lot": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/output/05_imagerie_cohorte/00_inventaire_v4/20261202T103429Z/data/lot.csv",
+      "sha256": "cc9d7b879c18c3d18070bc9f28fcbf5b62cd20bf35d2fcd7801d6975f1228dc3"
+    },
+    "sub-0510_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0510/ses-1/FC/Schaefer_100_7NW/sub-0510_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "16b67cbc46d8826c3aa40e24eec741140a00dadcb57e2600c8219a161fc6cfa0"
+    },
+    "sub-0510_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0510/ses-1/SC/sub-0510_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "de7c26973fd3387ff95e7e4040cdac0e63298449f0e52536ae9e845bbf06568e"
+    },
+    "sub-0510_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0510_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0510_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0510/ses-1/SC/sub-0510_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "de7c26973fd3387ff95e7e4040cdac0e63298449f0e52536ae9e845bbf06568e"
+    },
+    "sub-0510_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0759_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0759/ses-1/FC/Schaefer_100_7NW/sub-0759_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "c65bf7af8cc85d5d826e9d6f4e090bcad5795c42572bac7ffb5f59501b14da93"
+    },
+    "sub-0759_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0759/ses-1/SC/sub-0759_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "27f9d7b1f55837c630f6d90b8bbe02eb5b796c0ec3b4e31355becd5cb64c7588"
+    },
+    "sub-0759_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0759_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0759_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0759/ses-1/SC/sub-0759_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "27f9d7b1f55837c630f6d90b8bbe02eb5b796c0ec3b4e31355becd5cb64c7588"
+    },
+    "sub-0759_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0750_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0750/ses-1/FC/Schaefer_100_7NW/sub-0750_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "d4f04809d13bf1750904e548dc53cf55961e5e95b76176cd64ef93422a699aa1"
+    },
+    "sub-0750_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0750/ses-1/SC/sub-0750_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "08427615062ace60431dd64a2c5e3ebf7e67b24c37cfe847abb394df026d23af"
+    },
+    "sub-0750_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0750_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0750_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0750/ses-1/SC/sub-0750_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "08427615062ace60431dd64a2c5e3ebf7e67b24c37cfe847abb394df026d23af"
+    },
+    "sub-0750_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0983_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0983/ses-1/FC/Schaefer_100_7NW/sub-0983_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "daddea64c52a0ffb06635c2a80953a0359f500921d752459ab73829eb8705950"
+    },
+    "sub-0983_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0983/ses-1/SC/sub-0983_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "80acbd14b4a9032212a20a3593c83c6c7ce0f5234c4a2d6a3be16904f97b27f3"
+    },
+    "sub-0983_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0983_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0983_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0983/ses-1/SC/sub-0983_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "80acbd14b4a9032212a20a3593c83c6c7ce0f5234c4a2d6a3be16904f97b27f3"
+    },
+    "sub-0983_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0264_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0264/ses-1/FC/Schaefer_100_7NW/sub-0264_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "b744a5db868fe5d347cd5a2d51b1061c175487ca121e5865ba05913f9d5d4918"
+    },
+    "sub-0264_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0264/ses-1/SC/sub-0264_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "cd2c7b6377f515777522545e0d0cd1b56aa44af57970d7f112790cddecd283bc"
+    },
+    "sub-0264_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0264_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0264_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0264/ses-1/SC/sub-0264_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "cd2c7b6377f515777522545e0d0cd1b56aa44af57970d7f112790cddecd283bc"
+    },
+    "sub-0264_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0018_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0018/ses-1/FC/Schaefer_100_7NW/sub-0018_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "e461893b9beda4a99b66f1e2bab3a1d5f5a85a0a6491bcec28d11f2d7e86fa75"
+    },
+    "sub-0018_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0018/ses-1/SC/sub-0018_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "7414307d6440b1461a85094404ae0d78b523ee06f7f6a4e72d81d6d992ed7861"
+    },
+    "sub-0018_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0018_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0018_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0018/ses-1/SC/sub-0018_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "7414307d6440b1461a85094404ae0d78b523ee06f7f6a4e72d81d6d992ed7861"
+    },
+    "sub-0018_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0620_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0620/ses-1/FC/Schaefer_100_7NW/sub-0620_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "fa83c3b99324f31915ceebac7bc21b88c2278fbf57e587bfdab5a97e6243bd8a"
+    },
+    "sub-0620_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0620/ses-1/SC/sub-0620_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "8ffb31a980df4c08744c361e61d05c6faf39d88bc82c2a525b19c56919b42835"
+    },
+    "sub-0620_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0620_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0620_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0620/ses-1/SC/sub-0620_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "8ffb31a980df4c08744c361e61d05c6faf39d88bc82c2a525b19c56919b42835"
+    },
+    "sub-0620_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0159_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0159/ses-1/FC/Schaefer_100_7NW/sub-0159_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "676e6bb1986fedeccc64bea3387d8787566aa8fa8c75341cb8df17cb1c5fa617"
+    },
+    "sub-0159_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0159/ses-1/SC/sub-0159_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "0034a75b502c4cbd41aea499858893de296ee3a48201c02981abd4180141e6ef"
+    },
+    "sub-0159_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0159_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0159_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0159/ses-1/SC/sub-0159_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "0034a75b502c4cbd41aea499858893de296ee3a48201c02981abd4180141e6ef"
+    },
+    "sub-0159_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0929_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0929/ses-1/FC/Schaefer_100_7NW/sub-0929_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "f963e8d21d32a07ef4d70a16e859f10f9cfaac715914c924be46eadcc70bff8b"
+    },
+    "sub-0929_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0929/ses-1/SC/sub-0929_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "896d436fe930dcf7e43cf8b6cbf63e4f8696880d661c4943dbe543277d397ebb"
+    },
+    "sub-0929_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0929_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0929_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0929/ses-1/SC/sub-0929_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "896d436fe930dcf7e43cf8b6cbf63e4f8696880d661c4943dbe543277d397ebb"
+    },
+    "sub-0929_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0852_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/FC/sub-0852/ses-1/FC/Schaefer_100_7NW/sub-0852_ses-1_FC_TS_Schaefer_100P_7NW_V4.txt",
+      "sha256": "e2d6cefc42a5904927c552cf28a8346f745d0472aaa41b36878df4b748b745e7"
+    },
+    "sub-0852_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0852/ses-1/SC/sub-0852_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "420b079a66c8db1a4aabc320f732d73b4c2f434f3c93d67bb6478bc280487fdb"
+    },
+    "sub-0852_labels_bold": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0852_labels_sc": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    },
+    "sub-0852_sc_model": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/1kBrains/SC/sub-0852/ses-1/SC/sub-0852_ses-1_gibbs_eddy_clean_1p25mm_csd_tracks_act_10M_sift2_atlas-Schaefer2018_desc-100Parcels7Networks_dseg_CM.txt",
+      "sha256": "420b079a66c8db1a4aabc320f732d73b4c2f434f3c93d67bb6478bc280487fdb"
+    },
+    "sub-0852_sc_model_labels": {
+      "path": "/home/aurelio/Server/Aurelio_Stage_M2/atlas/labels_M1.txt",
+      "sha256": "8797afee8698aa876211b39d999ede34653f3c7eb4a44d978696f4648fad2da1"
+    }
+  },
+  "job_id": null,
+  "finished": "2026-12-02T10:41:48.226989+00:00"
+}

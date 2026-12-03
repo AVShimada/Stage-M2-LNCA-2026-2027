@@ -1,0 +1,23 @@
+{
+  "n_sujets_inventories": 1225,
+  "n_cohorte_cognitive": 409,
+  "n_bold_v4_par_visite": {
+    "ses-1": 929,
+    "ses-2": 331
+  },
+  "n_sc_sift2_par_visite": {
+    "ses-1": 1201,
+    "ses-2": 415
+  },
+  "n_bold_v4_et_sc_sift2_par_visite": {
+    "ses-1": 926,
+    "ses-2": 317
+  },
+  "n_lignes_bold_et_sc_avec_fc_fisherz": 1243,
+  "n_sujets_bold_v4_et_sc_sift2_aux_deux_visites": 311,
+  "n_cohorte_cognitive_bold_v4_et_sc_sift2_aux_deux_visites": 294,
+  "n_candidats_visite1": 303,
+  "n_ecartes_par_controle": 0,
+  "n_lot_prevu": 10,
+  "n_lot_retenu": 10
+}
