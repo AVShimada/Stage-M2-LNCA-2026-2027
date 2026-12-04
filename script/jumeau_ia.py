@@ -1,4 +1,4 @@
-"""Prédire nu_p50 sur la visite 1 V4 et comparer au tMFM sur son lot réservé."""
+"""Prédire nu_p50 sur la visite 1 V4, avec validation imbriquée ou comparaison au tMFM."""
 
 import argparse
 import csv
@@ -10,7 +10,6 @@ import sys
 import numpy as np
 
 import commun as io
-from dynamique import TARGETS, feature_set
 
 
 VALIDATION_RUN = "20261202T103516872174Z"
@@ -18,6 +17,9 @@ CIBLE = "nu_p50"
 GRAINE = 42
 PLIS = 5
 ALPHAS = (0.01, 0.1, 1, 10, 100, 1000, 10000)
+ALPHAS_IMBRIQUES = (*ALPHAS, 100000, 1000000)
+MOYENNE = "moyenne_entrainement"
+MODELES = (("age_seul", slice(0, 1)), ("sc_seule", slice(1, None)), ("age_et_sc", slice(None)))
 
 
 def lire_csv(path):
@@ -79,7 +81,7 @@ def lire_simulations(path, config):
     return noms, valeurs
 
 
-def extraire_cohorte(data, inventaire, ages, pilote, modele, tr, reserve):
+def schema_sc(pilote):
     noms = io.labels(io.source(pilote, "labels_bold"))
     parties = [nom.split("_", 3) for nom in noms]
     if any(len(p) != 4 or p[0] != "7Networks" or p[1] not in ("LH", "RH") for p in parties):
@@ -88,8 +90,21 @@ def extraire_cohorte(data, inventaire, ages, pilote, modele, tr, reserve):
     inter = np.not_equal.outer(hemispheres, hemispheres)[io.EDGE]
     if not inter.any() or inter.all():
         raise ValueError("Les labels doivent identifier les deux hémisphères.")
-    champs = ["age", *(f"force_{nom}" for nom in noms), "sc_moyenne_inter", "sc_moyenne_intra"]
+    champs = [*(f"force_{nom}" for nom in noms), "sc_moyenne_inter", "sc_moyenne_intra"]
+    return champs, inter
 
+
+def caracteriser_sc(sc, inter):
+    sc = np.log1p(sc)
+    poids = sc[io.EDGE]
+    return [*sc.sum(axis=1), poids[inter].mean(), poids[~inter].mean()]
+
+
+def extraire_cohorte(data, inventaire, ages, pilote, modele, tr, reserve):
+    from dynamique import TARGETS, feature_set
+
+    champs_sc, inter = schema_sc(pilote)
+    champs = ["age", *champs_sc]
     candidats = [r for r in lire_csv(inventaire)
                  if r["session"] == "ses-1" and r["bold"] == r["sc_sift2"] == "1"]
     ids = [r["sujet"] for r in candidats]
@@ -115,9 +130,7 @@ def extraire_cohorte(data, inventaire, ages, pilote, modele, tr, reserve):
         except (OSError, ValueError) as exc:
             exclusions.append((sujet, str(exc)))
             continue
-        sc = np.log1p(sc)
-        poids = sc[io.EDGE]
-        caracteristiques.append([age, *sc.sum(axis=1), poids[inter].mean(), poids[~inter].mean()])
+        caracteristiques.append([age, *caracteriser_sc(sc, inter)])
         cibles.append(cible)
         volumes.append(n)
         retenus.append(sujet)
@@ -146,18 +159,21 @@ def predire_ridge(x, y, a_predire, alpha):
     return moyenne + ((a_predire - centre) / ecart) @ coefficients
 
 
-def comparer_ia(x, y, train, test):
-    if len(train) < PLIS:
+def partitions_cv(indices):
+    if len(indices) < PLIS:
         raise ValueError(f"Au moins {PLIS} sujets d’entraînement sont nécessaires.")
-    plis = np.array_split(np.random.default_rng(GRAINE).permutation(train), PLIS)
-    partitions = [(train[~np.isin(train, validation)], validation) for validation in plis]
-    predictions = {"moyenne_entrainement": np.full(len(test), y[train].mean())}
+    plis = np.array_split(np.random.default_rng(GRAINE).permutation(indices), PLIS)
+    return [(indices[~np.isin(indices, validation)], validation) for validation in plis]
+
+
+def comparer_ia(x, y, train, test, grille=ALPHAS, modeles=MODELES):
+    partitions = partitions_cv(train)
+    predictions = {MOYENNE: np.full(len(test), y[train].mean())}
     alphas = {}
-    for nom, colonnes in (("age_seul", slice(0, 1)), ("sc_seule", slice(1, None)),
-                          ("age_et_sc", slice(None))):
+    for nom, colonnes in modeles:
         features = x[:, colonnes]
         erreurs = {}
-        for alpha in ALPHAS:
+        for alpha in grille:
             erreurs[alpha] = sum(
                 np.sum((y[val] - predire_ridge(features[fit], y[fit], features[val], alpha)) ** 2)
                 for fit, val in partitions
@@ -168,11 +184,78 @@ def comparer_ia(x, y, train, test):
     return predictions, alphas
 
 
+def lire_cohorte_ia(path):
+    lignes = lire_csv(path)
+    if not lignes:
+        raise ValueError("Table de cohorte vide.")
+    forces = sorted(c for c in lignes[0] if c.startswith("force_"))
+    champs = ["age", *forces, "sc_moyenne_inter", "sc_moyenne_intra"]
+    if len(forces) != 100 or not {*champs, CIBLE, "sujet", "groupe"} <= lignes[0].keys():
+        raise ValueError("Table attendue : cohorte_nu50.csv avec les 100 forces régionales.")
+    ids = [r["sujet"] for r in lignes]
+    if not all(ids) or len(set(ids)) != len(ids):
+        raise ValueError("Il faut une ligne par sujet, y compris dans le lot réservé.")
+    if {r["groupe"] for r in lignes} - {"test", "entrainement"}:
+        raise ValueError("Groupe inconnu dans la table de cohorte.")
+    train = sorted((r for r in lignes if r["groupe"] == "entrainement"), key=lambda r: r["sujet"])
+    if len(train) - (len(train) + PLIS - 1) // PLIS < PLIS:
+        raise ValueError("Effectif insuffisant pour les validations externe et interne.")
+    x = np.array([[float(r[c]) for c in champs] for r in train])
+    y = np.array([float(r[CIBLE]) for r in train])
+    if not np.isfinite(x).all() or not np.all((0 <= y) & (y <= 2)):
+        raise ValueError("Âge, SC ou nu_p50 invalide dans la cohorte d’entraînement.")
+    return [r["sujet"] for r in train], x, y, len(lignes) - len(train)
+
+
+def scores_ia(observe, predictions, reference=MOYENNE):
+    mse_reference = np.mean((observe - predictions[reference])**2)
+    scores = {}
+    for nom, estime in predictions.items():
+        erreur = observe - estime
+        mse = np.mean(erreur**2)
+        scores[nom] = dict(mae=float(np.abs(erreur).mean()), rmse=float(np.sqrt(mse)),
+                           gain_mse_pct=float(100 * (1 - mse / mse_reference)) if mse_reference else None)
+    return scores
+
+
+def valider_imbriquee(cohorte, run):
+    cohorte = cohorte.resolve(strict=True)
+    sujets, x, y, n_reserves = lire_cohorte_ia(cohorte)
+    out = io.stage_dir("12_evaluer_jumeaux")/"ai_twin_nu50/validation_imbriquee"/io.token(run)
+    options = dict(cible=CIBLE, plis_externes=PLIS, plis_internes=PLIS,
+                   graine=GRAINE, alphas=ALPHAS_IMBRIQUES, critere_interne="MSE")
+    entrees = dict(cohorte=cohorte, programme=Path(__file__).resolve())
+    with io.record(out, "Validation imbriquée de la prédiction de nu_p50", options, entrees) as data:
+        oof = {nom: np.full(len(y), np.nan) for nom in (MOYENNE, *(n for n, _ in MODELES))}
+        affectations = np.zeros(len(y), dtype=int)
+        details = []
+        for numero, (train, test) in enumerate(partitions_cv(np.arange(len(y))), start=1):
+            predictions, alphas = comparer_ia(x, y, train, test, grille=ALPHAS_IMBRIQUES)
+            for nom, valeurs in predictions.items():
+                oof[nom][test] = valeurs
+            affectations[test] = numero
+            details.append(dict(pli=numero, n_train=len(train), n_test=len(test),
+                                alpha_ridge=alphas, scores=scores_ia(y[test], predictions)))
+
+        io.write_table(
+            data/"predictions_hors_pli.csv", ["sujet", "pli", CIBLE, *(f"predit_{m}" for m in oof)],
+            zip(sujets, affectations, y, *oof.values()),
+        )
+        io.write_json(data/"resume.json", dict(n_sujets=len(sujets), n_reserves=n_reserves,
+                                             scores_hors_pli=scores_ia(y, oof), plis=details))
+    print(out.resolve(), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validation-run", default=VALIDATION_RUN, help="Run terminé de validation_lot_v4")
+    parser.add_argument("--cohorte", type=Path, help="Table cohorte_nu50.csv pour la validation imbriquée")
     parser.add_argument("--run", default=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ"))
     args = parser.parse_args()
+
+    if args.cohorte is not None:
+        valider_imbriquee(args.cohorte, args.run)
+        return
 
     base = io.stage_dir("12_evaluer_jumeaux")
     validation = base/"validation_lot_v4"/io.token(args.validation_run)

@@ -61,3 +61,22 @@
 - Increased interhemispheric SC weights in the pilot while keeping the total incoming weight of each region constant. The ×2 setting gave the lowest mean dynamic-target error on the grid, and ×3 gave the lowest static FC RMSE.
 - Compared ×1, ×2 and ×3 across the five visit 1 participants. Both reweightings reduced static FC RMSE and brought both contrasts closer to the empirical values in all five participants. Mean dynamic-target error was 0.2713, 0.2720 and 0.2751, respectively. It improved in two participants at each reweighting.
 - Refit global coupling G on the pilot for ×1 and ×2. Both selected G = 0.70. On five separate validation seeds, lowering G from 0.75 improved the total dynamic error in four seeds for each weighting, driven by lower recurrence error. At G = 0.70, ×2 reduced FC RMSE from 0.2883 to 0.2802 relative to ×1, with nearly identical dynamic error (0.1930 vs 0.1929).
+
+
+## Wednesday 2 December 2026
+
+- Compared the two coupling values (G = 0.75 and 0.70) at both interhemispheric SC weights (×1 and ×2) in the five visit 1 participants. Doubling the weights reduced static FC RMSE and improved both interhemispheric contrasts in all five participants at each G. Changing G had little effect on mean error across the ten dynamic targets.
+- Inventoried V4 BOLD and SIFT2 SC. Found 926 participants with both inputs at visit 1 and 311 with both inputs at both visits. Selected ten new visit 1 participants across five age strata and compared the two tMFM settings on five seeds each.
+- In the ten-participant sample, SC ×2 with G = 0.70 improved static FC RMSE and the visual and somatomotor contrasts in all ten participants relative to SC ×1 with G = 0.75. Mean static FC RMSE fell from 0.2842 to 0.2817. Mean error across the ten dynamic targets rose from 0.2246 to 0.2282.
+
+## Thursday 3 December 2026
+
+- Built a ridge-based AI twin to predict median dFC speed (ν₅₀) from age, SIFT2 SC features, or both. Trained on 908 V4 visit 1 participants and compared predictions with the training mean and both tMFM settings on the ten reserved participants. All methods gave similar MAE, around 0.048.
+- Worked on a poster for 4 weeks of internship.
+
+## Friday 4 December 2026
+
+- Ran nested cross-validation on the 908 training participants. Age alone gave the lowest error and reduced MSE by 0.53% relative to the training mean. Adding SC to age increased error relative to age alone.
+- Analysed ν₅₀ across 311 paired visits. The Spearman correlation between visits was 0.33, and the median follow-up estimated from the recorded ages was 3.65 years. In 310 participants with follow-up estimates, using visit 1 ν₅₀ alone reduced cross-validated visit 2 MSE by 9.9% relative to the training mean. Adding age and follow-up interval brought the reduction to 10.2%. Adding SC increased error.
+- Split each V4 scan into two 148-volume segments. The Spearman correlation for ν₅₀ was 0.41–0.42 within visits and 0.22–0.27 between visits at the same segment positions. Median absolute differences were 0.067 within visits and 0.078 between visits.
+- Compared all ten χ and ν percentiles on the same segments. χ₅₀ best preserved participant ranks (mean Spearman ρ = 0.48 within visits and 0.28 between visits). χ₇₅ had smaller absolute differences, and ν₅₀ remained the reference speed measure. Selected these three targets as candidates for the next tMFM fitting comparison.

@@ -1,0 +1,234 @@
+{
+  "n_paires_inventaire": 311,
+  "n_paires_valides": 311,
+  "n_paires_ecartees": 0,
+  "stabilite": {
+    "rho_spearman": 0.3283444902778997,
+    "mediane_delta": -0.014071701662584646,
+    "mediane_ecart_absolu": 0.05417904315842259,
+    "mediane_delai_annees": 3.6499999999999986,
+    "sources_delai": {
+      "difference_ages": 310,
+      "indisponible": 1
+    }
+  },
+  "prediction": {
+    "statut": "complete",
+    "n_sujets": 310,
+    "reference": "persistance",
+    "scores_hors_pli": {
+      "persistance": {
+        "mae": 0.06699159694508848,
+        "rmse": 0.08612323492807754,
+        "gain_mse_pct": 0.0
+      },
+      "moyenne_entrainement": {
+        "mae": 0.05896712841604136,
+        "rmse": 0.07426364803220768,
+        "gain_mse_pct": 25.644706925195603
+      },
+      "nu1_seul": {
+        "mae": 0.05521486199955453,
+        "rmse": 0.07049187753810181,
+        "gain_mse_pct": 33.005756468550196
+      },
+      "nu1_age_delai": {
+        "mae": 0.054928279999654016,
+        "rmse": 0.07037168501117338,
+        "gain_mse_pct": 33.23401943933487
+      },
+      "nu1_age_delai_sc": {
+        "mae": 0.05743791210380122,
+        "rmse": 0.07242687365297981,
+        "gain_mse_pct": 29.277303737015792
+      }
+    },
+    "plis": [
+      {
+        "pli": 1,
+        "n_train": 248,
+        "n_test": 62,
+        "alpha_ridge": {
+          "nu1_seul": 10,
+          "nu1_age_delai": 10,
+          "nu1_age_delai_sc": 1000
+        },
+        "scores": {
+          "moyenne_entrainement": {
+            "mae": 0.05250547271316367,
+            "rmse": 0.06386518834737055,
+            "gain_mse_pct": 37.256612168298766
+          },
+          "nu1_seul": {
+            "mae": 0.05077265824256722,
+            "rmse": 0.06329718412091817,
+            "gain_mse_pct": 38.367703499795525
+          },
+          "nu1_age_delai": {
+            "mae": 0.05237360427856227,
+            "rmse": 0.06437296868291259,
+            "gain_mse_pct": 36.254923602619684
+          },
+          "nu1_age_delai_sc": {
+            "mae": 0.05157792598300957,
+            "rmse": 0.06248128600428635,
+            "gain_mse_pct": 39.946338795710275
+          },
+          "persistance": {
+            "mae": 0.06525382156700735,
+            "rmse": 0.08062694694690806,
+            "gain_mse_pct": 0.0
+          }
+        }
+      },
+      {
+        "pli": 2,
+        "n_train": 248,
+        "n_test": 62,
+        "alpha_ridge": {
+          "nu1_seul": 10,
+          "nu1_age_delai": 10,
+          "nu1_age_delai_sc": 100
+        },
+        "scores": {
+          "moyenne_entrainement": {
+            "mae": 0.061293467205872275,
+            "rmse": 0.07662340739025578,
+            "gain_mse_pct": 13.603132705252829
+          },
+          "nu1_seul": {
+            "mae": 0.05576042739850864,
+            "rmse": 0.07026833739983535,
+            "gain_mse_pct": 27.340161264546282
+          },
+          "nu1_age_delai": {
+            "mae": 0.05600307587951645,
+            "rmse": 0.0717949382515069,
+            "gain_mse_pct": 24.14875275739211
+          },
+          "nu1_age_delai_sc": {
+            "mae": 0.06120769844195649,
+            "rmse": 0.07771033045643214,
+            "gain_mse_pct": 11.134623485574203
+          },
+          "persistance": {
+            "mae": 0.06516847950545944,
+            "rmse": 0.08243515580722582,
+            "gain_mse_pct": 0.0
+          }
+        }
+      },
+      {
+        "pli": 3,
+        "n_train": 248,
+        "n_test": 62,
+        "alpha_ridge": {
+          "nu1_seul": 0.01,
+          "nu1_age_delai": 0.01,
+          "nu1_age_delai_sc": 100
+        },
+        "scores": {
+          "moyenne_entrainement": {
+            "mae": 0.056496368599353364,
+            "rmse": 0.07471833527027623,
+            "gain_mse_pct": 24.720754245342956
+          },
+          "nu1_seul": {
+            "mae": 0.05445829446360999,
+            "rmse": 0.07173995276605011,
+            "gain_mse_pct": 30.60262273500959
+          },
+          "nu1_age_delai": {
+            "mae": 0.05351670827069776,
+            "rmse": 0.07078824040273167,
+            "gain_mse_pct": 32.43168030578166
+          },
+          "nu1_age_delai_sc": {
+            "mae": 0.0571269510579658,
+            "rmse": 0.07393955056027293,
+            "gain_mse_pct": 26.281838175611316
+          },
+          "persistance": {
+            "mae": 0.06386710547720774,
+            "rmse": 0.08611713195750334,
+            "gain_mse_pct": 0.0
+          }
+        }
+      },
+      {
+        "pli": 4,
+        "n_train": 248,
+        "n_test": 62,
+        "alpha_ridge": {
+          "nu1_seul": 1,
+          "nu1_age_delai": 10,
+          "nu1_age_delai_sc": 100
+        },
+        "scores": {
+          "moyenne_entrainement": {
+            "mae": 0.061992068875142886,
+            "rmse": 0.07379500168812117,
+            "gain_mse_pct": 33.91290285657204
+          },
+          "nu1_seul": {
+            "mae": 0.05501206726716497,
+            "rmse": 0.06792264757578,
+            "gain_mse_pct": 44.01238157138126
+          },
+          "nu1_age_delai": {
+            "mae": 0.0533174425266081,
+            "rmse": 0.06581425496412446,
+            "gain_mse_pct": 47.43426750106418
+          },
+          "nu1_age_delai_sc": {
+            "mae": 0.05496214588199912,
+            "rmse": 0.06573600634666621,
+            "gain_mse_pct": 47.55918726936096
+          },
+          "persistance": {
+            "mae": 0.07170882320128823,
+            "rmse": 0.09077549148755915,
+            "gain_mse_pct": 0.0
+          }
+        }
+      },
+      {
+        "pli": 5,
+        "n_train": 248,
+        "n_test": 62,
+        "alpha_ridge": {
+          "nu1_seul": 0.01,
+          "nu1_age_delai": 10,
+          "nu1_age_delai_sc": 100
+        },
+        "scores": {
+          "moyenne_entrainement": {
+            "mae": 0.06254826468667465,
+            "rmse": 0.08122195733179965,
+            "gain_mse_pct": 18.890411800821184
+          },
+          "nu1_seul": {
+            "mae": 0.060070862625921796,
+            "rmse": 0.07836609189617973,
+            "gain_mse_pct": 24.493963722882363
+          },
+          "nu1_age_delai": {
+            "mae": 0.05943056904288553,
+            "rmse": 0.07823034491277904,
+            "gain_mse_pct": 24.75532266128925
+          },
+          "nu1_age_delai_sc": {
+            "mae": 0.06231483915407514,
+            "rmse": 0.0806050488980814,
+            "gain_mse_pct": 20.117842557362398
+          },
+          "persistance": {
+            "mae": 0.06895975497447966,
+            "rmse": 0.09018563197122419,
+            "gain_mse_pct": 0.0
+          }
+        }
+      }
+    ]
+  }
+}

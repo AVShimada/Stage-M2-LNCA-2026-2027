@@ -1,0 +1,310 @@
+{
+  "n_paires_source": 311,
+  "n_paires_valides": 311,
+  "n_paires_ecartees": 0,
+  "volumes_par_segment": [
+    148
+  ],
+  "cibles": {
+    "chi_p5": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.4125776930257793,
+          "mediane_delta": 0.013639289565068768,
+          "mediane_ecart_absolu": 0.05888525070619882
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.38068784757406265,
+          "mediane_delta": 0.003416693495136125,
+          "mediane_ecart_absolu": 0.05280397296282208
+        },
+        "inter_a": {
+          "rho_spearman": 0.213812403756393,
+          "mediane_delta": 0.014134238198776877,
+          "mediane_ecart_absolu": 0.06354476231599149
+        },
+        "inter_b": {
+          "rho_spearman": 0.20408152681257133,
+          "mediane_delta": 0.0012799210206470568,
+          "mediane_ecart_absolu": 0.0698027695133282
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.06426570062561712,
+        "mediane_inter": 0.07307922701897679,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 136
+      }
+    },
+    "chi_p25": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.4426455921425323,
+          "mediane_delta": 0.010723961199394338,
+          "mediane_ecart_absolu": 0.05590312675305037
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.48373812164394053,
+          "mediane_delta": 0.006417987973587447,
+          "mediane_ecart_absolu": 0.049596599244543904
+        },
+        "inter_a": {
+          "rho_spearman": 0.23915728499277922,
+          "mediane_delta": 0.01553022184539743,
+          "mediane_ecart_absolu": 0.06106922581442703
+        },
+        "inter_b": {
+          "rho_spearman": 0.2440789736142915,
+          "mediane_delta": 0.005338504099909602,
+          "mediane_ecart_absolu": 0.06361377781769739
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.06060483250237644,
+        "mediane_inter": 0.0677029940704019,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 134
+      }
+    },
+    "chi_p50": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.4636927225870282,
+          "mediane_delta": 0.012106443225720909,
+          "mediane_ecart_absolu": 0.050786857029329835
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.5049073268811884,
+          "mediane_delta": 0.007431631936046013,
+          "mediane_ecart_absolu": 0.0535388222652704
+        },
+        "inter_a": {
+          "rho_spearman": 0.2758898294942274,
+          "mediane_delta": 0.021989268842520282,
+          "mediane_ecart_absolu": 0.05728082809818108
+        },
+        "inter_b": {
+          "rho_spearman": 0.2907123423200593,
+          "mediane_delta": 0.009229599827515478,
+          "mediane_ecart_absolu": 0.06611691866498509
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.06007399845330216,
+        "mediane_inter": 0.06724921686548918,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 146
+      }
+    },
+    "chi_p75": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.4230330399814893,
+          "mediane_delta": 0.003806718956923527,
+          "mediane_ecart_absolu": 0.0356959851438321
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.4781661653355461,
+          "mediane_delta": 0.003616380860478108,
+          "mediane_ecart_absolu": 0.03230647136593767
+        },
+        "inter_a": {
+          "rho_spearman": 0.24307125816823982,
+          "mediane_delta": 0.010952872182755313,
+          "mediane_ecart_absolu": 0.04285295801820688
+        },
+        "inter_b": {
+          "rho_spearman": 0.23052029393695198,
+          "mediane_delta": 0.0094274608854521,
+          "mediane_ecart_absolu": 0.04731055394851402
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.03879426760760629,
+        "mediane_inter": 0.046116756738246056,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 143
+      }
+    },
+    "chi_p95": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.2992567799382445,
+          "mediane_delta": 0.001482170420581963,
+          "mediane_ecart_absolu": 0.007476750789998765
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.34475158178612175,
+          "mediane_delta": 0.000972601971264031,
+          "mediane_ecart_absolu": 0.00639431874554619
+        },
+        "inter_a": {
+          "rho_spearman": 0.1591595988287203,
+          "mediane_delta": 0.002033861351026345,
+          "mediane_ecart_absolu": 0.008212450119418624
+        },
+        "inter_b": {
+          "rho_spearman": 0.22051973542482825,
+          "mediane_delta": 0.0007249005603779946,
+          "mediane_ecart_absolu": 0.007274925064617355
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.007866856313001658,
+        "mediane_inter": 0.008724181158800748,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 114
+      }
+    },
+    "nu_p5": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.3817689674706582,
+          "mediane_delta": -0.009046669891685288,
+          "mediane_ecart_absolu": 0.06894938800600259
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.45184707938053026,
+          "mediane_delta": -0.005909890356390779,
+          "mediane_ecart_absolu": 0.06278609923101408
+        },
+        "inter_a": {
+          "rho_spearman": 0.21006757996696798,
+          "mediane_delta": -0.021269080242430016,
+          "mediane_ecart_absolu": 0.07802663961468309
+        },
+        "inter_b": {
+          "rho_spearman": 0.22716283819903776,
+          "mediane_delta": -0.027985123559267522,
+          "mediane_ecart_absolu": 0.07750380995102363
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.07446536558424988,
+        "mediane_inter": 0.08467403561901571,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 143
+      }
+    },
+    "nu_p25": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.36936959938723235,
+          "mediane_delta": -0.007470044711240464,
+          "mediane_ecart_absolu": 0.06491368519579832
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.4041006757996697,
+          "mediane_delta": -0.009109680832572908,
+          "mediane_ecart_absolu": 0.06294890370552986
+        },
+        "inter_a": {
+          "rho_spearman": 0.2731866308155075,
+          "mediane_delta": -0.014786705020910174,
+          "mediane_ecart_absolu": 0.07473653991179297
+        },
+        "inter_b": {
+          "rho_spearman": 0.24207590977635582,
+          "mediane_delta": -0.019814872422628693,
+          "mediane_ecart_absolu": 0.08143386297948552
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.0690465239434917,
+        "mediane_inter": 0.07740748665183261,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 131
+      }
+    },
+    "nu_p50": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.4227142891337477,
+          "mediane_delta": -0.009080235164920958,
+          "mediane_ecart_absolu": 0.06160774115718215
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.40736517916271053,
+          "mediane_delta": -0.00790692585322006,
+          "mediane_ecart_absolu": 0.059871573497425445
+        },
+        "inter_a": {
+          "rho_spearman": 0.2728124276926268,
+          "mediane_delta": -0.010255990483598931,
+          "mediane_ecart_absolu": 0.07278855622568292
+        },
+        "inter_b": {
+          "rho_spearman": 0.21777983452083652,
+          "mediane_delta": -0.01354277764272016,
+          "mediane_ecart_absolu": 0.07623338332116314
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.06725902410545609,
+        "mediane_inter": 0.07818652249080366,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 140
+      }
+    },
+    "nu_p75": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.3496301851866627,
+          "mediane_delta": -0.012250099462442932,
+          "mediane_ecart_absolu": 0.06205131256983698
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.3784015383019636,
+          "mediane_delta": -0.0029912715564061054,
+          "mediane_ecart_absolu": 0.06251929063746242
+        },
+        "inter_a": {
+          "rho_spearman": 0.14122098728985982,
+          "mediane_delta": -0.014305884689298942,
+          "mediane_ecart_absolu": 0.08054674407256934
+        },
+        "inter_b": {
+          "rho_spearman": 0.1945553046683635,
+          "mediane_delta": -0.007178915886308257,
+          "mediane_ecart_absolu": 0.07144002057626675
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.07028943984601627,
+        "mediane_inter": 0.07864859663549295,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 126
+      }
+    },
+    "nu_p95": {
+      "comparaisons": {
+        "intra_ses1": {
+          "rho_spearman": 0.290861145907303,
+          "mediane_delta": -0.010449683278753286,
+          "mediane_ecart_absolu": 0.07263364946242035
+        },
+        "intra_ses2": {
+          "rho_spearman": 0.34736501958781807,
+          "mediane_delta": -0.012531298218991793,
+          "mediane_ecart_absolu": 0.0661936499121426
+        },
+        "inter_a": {
+          "rho_spearman": 0.14802845220333033,
+          "mediane_delta": -0.005807049448488866,
+          "mediane_ecart_absolu": 0.07098930596915554
+        },
+        "inter_b": {
+          "rho_spearman": 0.1926276399671276,
+          "mediane_delta": -0.005196093021124337,
+          "mediane_ecart_absolu": 0.07851113912510976
+        }
+      },
+      "ecarts_apparies": {
+        "mediane_intra": 0.07252382177966499,
+        "mediane_inter": 0.08166648890283112,
+        "mediane_inter_moins_intra": 0.0,
+        "n_sujets_inter_superieur_intra": 121
+      }
+    }
+  }
+}
